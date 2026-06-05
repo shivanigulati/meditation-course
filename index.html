@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Inner Transformation Journey | Premium Meditation Experience</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Inter & Playfair Display for Premium Luxury Look) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        slate: {
+                            950: '#0b1329',
+                        },
+                        wellness: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae2fd',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e0effe 50%, #f8fafc 100%);
+        }
+        .dark-gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        .blur-pill {
+            backdrop-filter: blur(20px);
+            background-color: rgba(255, 255, 255, 0.75);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.215, 0.610, 0.355, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-slate-800 bg-slate-50 overflow-x-hidden">
+
+    <!-- Ambient Audio Element -->
+    <audio id="ambientPlayer" loop>
+        <source src="public/music/ambient.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Top Navigation Bar -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 blur-pill border-b border-slate-200/50">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="font-serif text-xl font-semibold tracking-wide text-wellness-900">SOS<span class="text-wellness-600">.</span></a>
+            
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-600">
+                <a href="#journey" class="hover:text-wellness-600 transition-colors">The Journey</a>
+                <a href="#speakers" class="hover:text-wellness-600 transition-colors">Speakers</a>
+                <a href="#certificate" class="hover:text-wellness-600 transition-colors">Certification</a>
+                <a href="#faq" class="hover:text-wellness-600 transition-colors">FAQ</a>
+            </nav>
+
+            <!-- Action Cluster -->
+            <div class="flex items-center space-x-4">
+                <!-- Audio Toggle Control Button -->
+                <button id="audioToggleBtn" class="p-2.5 rounded-full border border-slate-200 text-slate-600 hover:bg-white hover:shadow-sm transition-all flex items-center justify-center gap-2 text-xs font-medium" title="Toggle Sound">
+                    <i id="audioIcon" class="fas fa-volume-mute"></i>
+                    <span id="audioStatusText" class="hidden sm:inline">Play Ambient</span>
+                </button>
+                <a href="#register" class="hidden sm:inline-block px-5 py-2.5 bg-wellness-900 text-white font-medium text-sm rounded-full hover:bg-slate-900 transition-all shadow-sm">Reserve Seat</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden bg-cover bg-center" style="background-image: linear-gradient(rgba(240, 247, 255, 0.85), rgba(248, 250, 252, 0.95)), url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&q=80&w=2000');">
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <span class="inline-block px-4 py-1.5 mb-6 text-xs font-semibold tracking-widest uppercase text-wellness-600 border border-wellness-200 rounded-full bg-wellness-50/50 animate-pulse-slow">Science of Spirituality Presents</span>
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold text-slate-900 tracking-tight leading-[1.1] mb-8">
+                What If Happiness Was A <br class="hidden md:inline"><span class="italic font-normal text-wellness-700">Skill You Could Learn?</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 font-light max-w-2xl mx-auto mb-10 leading-relaxed">
+                Embark on <strong class="font-medium text-slate-900">The Inner Transformation Journey</strong>. A luxury 4-session masterclass curated explicitly for contemporary minds seeking profound mental sanctuary.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#register" class="w-full sm:w-auto px-8 py-4 bg-wellness-900 text-white rounded-full font-medium hover:bg-slate-900 transition-all shadow-md hover:shadow-lg text-center">Begin Free Transformation</a>
+                <a href="#journey" class="w-full sm:w-auto px-8 py-4 border border-slate-300 rounded-full font-medium text-slate-700 hover:bg-white transition-all text-center">Explore the Core Modules</a>
+            </div>
+        </div>
+        <!-- Absolute Design Elements for Apple Aesthetic -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-slate-400 animate-float text-sm flex flex-col items-center gap-2">
+            <span>Scroll to discover</span>
+            <i class="fas fa-chevron-down text-xs"></i>
+        </div>
+    </section>
+
+    <!-- Audience Segment Quick Bar -->
+    <section class="py-10 border-y border-slate-200/60 bg-white/50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6">
+            <p class="text-center text-xs font-semibold tracking-widest uppercase text-slate-400 mb-6">Specially Curated Journeys For</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="flex items-center justify-center gap-3 px-4 py-2 border border-slate-100 rounded-xl bg-white/40"><i class="fas fa-graduation-cap text-wellness-600"></i><span class="font-medium text-slate-700">Students</span></div>
+                <div class="flex items-center justify-center gap-3 px-4 py-2 border border-slate-100 rounded-xl bg-white/40"><i class="fas fa-briefcase text-wellness-600"></i><span class="font-medium text-slate-700">Professionals</span></div>
+                <div class="flex items-center justify-center gap-3 px-4 py-2 border border-slate-100 rounded-xl bg-white/40"><i class="fas fa-home text-wellness-600"></i><span class="font-medium text-slate-700">Homemakers</span></div>
+                <div class="flex items-center justify-center gap-3 px-4 py-2 border border-slate-100 rounded-xl bg-white/40"><i class="fas fa-heart text-wellness-600"></i><span class="font-medium text-slate-700">Senior Citizens</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Problems Section -->
+    <section class="py-24 md:py-32 bg-white reveal">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-20">
+                <h2 class="font-serif text-3xl md:text-4xl font-semibold text-slate-900 mb-4">The Modern Mind Under Siege</h2>
+                <p class="text-slate-600 font-light">Unseen beneath everyday life, silent mental friction chips away at our baseline joy. Recognize the barriers before mastering them.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-xl hover:shadow-slate-100 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center text-red-500 mb-6"><i class="fas fa-bolt text-lg"></i></div>
+                    <h3 class="text-lg font-semibold text-slate-900 mb-2">Chronic Stress</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Cortisol overload ruins clarity and deep physiological repair mechanisms.</p>
+                </div>
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-xl hover:shadow-slate-100 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center text-amber-500 mb-6"><i class="fas fa-redo text-lg"></i></div>
+                    <h3 class="text-lg font-semibold text-slate-900 mb-2">Perpetual Overthinking</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">A loop that drains cognitive energy on hypotheticals and micro-details.</p>
+                </div>
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-xl hover:shadow-slate-100 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center text-orange-500 mb-6"><i class="fas fa-heart-broken text-lg"></i></div>
+                    <h3 class="text-lg font-semibold text-slate-900 mb-2">Subconscious Anxiety</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">A persistent shadow that disrupts peace, digestion, and focus.</p>
+                </div>
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-xl hover:shadow-slate-100 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600 mb-6"><i class="fas fa-cloud text-lg"></i></div>
+                    <h3 class="text-lg font-semibold text-slate-900 mb-2">Negative Loops</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Habitual self-critique patterns that block genuine internal progress.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Four Session Journey Section -->
+    <section id="journey" class="py-24 md:py-32 gradient-bg border-t border-slate-100 reveal">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-20">
+                <span class="text-xs font-semibold uppercase tracking-widest text-wellness-600 mb-2 inline-block">The Curriculum</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-semibold text-slate-900 mb-4">4 Pillars of Self Mastery</h2>
+                <p class="text-slate-600 font-light">A progressive framework systematically organized to bring you back to an untroubled center step-by-step.</p>
+            </div>
+
+            <!-- Session Cards Matrix -->
+            <div class="space-y-16">
+                <!-- Session 1 -->
+                <div class="flex flex-col md:flex-row items-center gap-12 bg-white/60 p-8 rounded-3xl border border-white shadow-sm">
+                    <div class="w-full md:w-1/2 aspect-[4/3] rounded-2xl overflow-hidden shadow-inner bg-slate-100">
+                        <img src="https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?auto=format&fit=crop&q=80&w=1200" alt="Gratitude & Positivity" class="w-full h-full object-cover">
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <span class="text-xs font-semibold text-wellness-600 uppercase tracking-widest">Session 01</span>
+                        <h3 class="font-serif text-2xl md:text-3xl font-semibold text-slate-900 mt-2 mb-4">Gratitude & Positivity</h3>
+                        <p class="text-slate-600 leading-relaxed mb-6 font-light">Rewire brain mechanics away from default survival cynicism. Discover daily active frameworks to tap into steady contentment states, creating baseline mental resistance.</p>
+                        <div class="flex items-center gap-4 text-xs font-medium text-slate-500">
+                            <span><i class="far fa-clock mr-1"></i> 90 Minutes</span>
+                            <span><i class="far fa-dot-circle mr-1"></i> Experiential Sitting</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Session 2 -->
+                <div class="flex flex-col md:flex-row-reverse items-center gap-12 bg-white/60 p-8 rounded-3xl border border-white shadow-sm">
+                    <div class="w-full md:w-1/2 aspect-[4/3] rounded-2xl overflow-hidden shadow-inner bg-slate-100">
+                        <img src="https://images.unsplash.com/photo-1474418397713-7dedd418fce6?auto=format&fit=crop&q=80&w=1200" alt="Facing Life Challenges" class="w-full h-full object-cover">
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <span class="text-xs font-semibold text-wellness-600 uppercase tracking-widest">Session 02</span>
+                        <h3 class="font-serif text-2xl md:text-3xl font-semibold text-slate-900 mt-2 mb-4">Facing Life Challenges</h3>
+                        <p class="text-slate-600 leading-relaxed mb-6 font-light">Build a psychological buffer to stand unshakeable amid professional and personal complexity. Learn anchoring practices that prevent critical decision fatigue.</p>
+                        <div class="flex items-center gap-4 text-xs font-medium text-slate-500">
+                            <span><i class="far fa-clock mr-1"></i> 90 Minutes</span>
+                            <span><i class="far fa-dot-circle mr-1"></i> Resilience Focus</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Session 3 -->
+                <div class="flex flex-col md:flex-row items-center gap-12 bg-white/60 p-8 rounded-3xl border border-white shadow-sm">
+                    <div class="w-full md:w-1/2 aspect-[4/3] rounded-2xl overflow-hidden shadow-inner bg-slate-100">
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=1200" alt="Health & Happiness" class="w-full h-full object-cover">
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <span class="text-xs font-semibold text-wellness-600 uppercase tracking-widest">Session 03</span>
+                        <h3 class="font-serif text-2xl md:text-3xl font-semibold text-slate-900 mt-2 mb-4">Health & Happiness</h3>
+                        <p class="text-slate-600 leading-relaxed mb-6 font-light">Explore the intricate bridge connecting deep meditative stillness with direct cellular rejuvenation and holistic heart-brain alignment for optimized vitality.</p>
+                        <div class="flex items-center gap-4 text-xs font-medium text-slate-500">
+                            <span><i class="far fa-clock mr-1"></i> 90 Minutes</span>
+                            <span><i class="far fa-dot-circle mr-1"></i> Cellular Restoration</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Session 4 -->
+                <div class="flex flex-col md:flex-row-reverse items-center gap-12 bg-white/60 p-8 rounded-3xl border border-white shadow-sm">
+                    <div class="w-full md:w-1/2 aspect-[4/3] rounded-2xl overflow-hidden shadow-inner bg-slate-100">
+                        <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&q=80&w=1200" alt="Emotional Mastery" class="w-full h-full object-cover">
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <span class="text-xs font-semibold text-wellness-600 uppercase tracking-widest">Session 04</span>
+                        <h3 class="font-serif text-2xl md:text-3xl font-semibold text-slate-900 mt-2 mb-4">Emotional Mastery</h3>
+                        <p class="text-slate-600 leading-relaxed mb-6 font-light">Transcend quick emotional triggers. Develop the capability to observe passing mental phenomena safely from a foundational core of quiet confidence.</p>
+                        <div class="flex items-center gap-4 text-xs font-medium text-slate-500">
+                            <span><i class="far fa-clock mr-1"></i> 90 Minutes</span>
+                            <span><i class="far fa-dot-circle mr-1"></i> Transcendent Meditation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Testimonials Section -->
+    <section class="py-24 md:py-32 bg-white reveal">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-20">
+                <h2 class="font-serif text-3xl md:text-4xl font-semibold text-slate-900 mb-4">Real Realized Transformations</h2>
+                <p class="text-slate-600 font-light">Listen to insights from students, corporate leaders, and individuals who built sustainable calmness through our framework.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="text-wellness-600 mb-4"><i class="fas fa-quote-left text-2xl opacity-30"></i></div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6 font-light">"The continuous mental loop vanished within my first week. This sequence gave me back absolute focus at my workplace."</p>
+                    <div>
+                        <h4 class="font-semibold text-sm text-slate-900">Aravind Swamy</h4>
+                        <span class="text-xs text-slate-400">Enterprise Technology Executive</span>
+                    </div>
+                </div>
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="text-wellness-600 mb-4"><i class="fas fa-quote-left text-2xl opacity-30"></i></div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6 font-light">"Balancing family dynamics and work became smooth once I discovered how to access my inner quiet during active states."</p>
+                    <div>
+                        <h4 class="font-semibold text-sm text-slate-900">Meera Vasudevan</h4>
+                        <span class="text-xs text-slate-400">Creative Strategist & Homemaker</span>
+                    </div>
+                </div>
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="text-wellness-600 mb-4"><i class="fas fa-quote-left text-2xl opacity-30"></i></div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6 font-light">"Academic stress handles differently now. This sequence helped clear out text anxiety and deep brain fog completely."</p>
+                    <div>
+                        <h4 class="font-semibold text-sm text-slate-900">Rohan Malhotra</h4>
+                        <span class="text-xs text-slate-400">University Postgraduate Student</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Speakers Section -->
+    <section id="speakers" class="py-24 md:py-32 gradient-bg border-t border-slate-200/50 reveal">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-semibold uppercase tracking-widest text-wellness-600 mb-2 inline-block">Guides of the Path</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-semibold text-slate-900 mb-4">Eminent Spiritual Guidance</h2>
+                <p class="text-slate-600 font-light">Learn Directly from experienced global practitioners dedicated to making ancient meditation functional for today's dynamic world.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-12">
+                <div class="flex flex-col items-center">
+                    <div class="w-40 h-40 rounded-full overflow-hidden mb-6 border-4 border-white shadow-md bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=400" alt="Speaker" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold text-slate-900">Dr. Shobhit Brennan</h3>
+                    <p class="text-sm text-wellness-600 mb-2">Cognitive Neuroscientist & Meditation Guide</p>
+                    <p class="text-xs text-slate-500 max-w-xs">Bridgeting physiological metrics with structured self-realization methodologies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Certificate Section -->
+    <section id="certificate" class="py-24 md:py-32 bg-white reveal">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="w-full md:w-1/2">
+                    <span class="text-xs font-semibold text-wellness-600 tracking-widest uppercase mb-2 inline-block">Recognition</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-semibold text-slate-900 mb-6">Validation of Your Inner Evolution</h2>
+                    <p class="text-slate-600 font-light leading-relaxed mb-6">
+                        Completing all 4 modules grants you an official digital certification from the Science of Spirituality. More than documentation, it stands as verification of your verified dedication to structured personal sanctuary.
+                    </p>
+                    <ul class="space-y-3 text-sm text-slate-600">
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-wellness-600"></i> Signed and serialized digital badge</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-wellness-600"></i> Lifetime access to global sitting groups</li>
+                    </ul>
+                </div>
+                <!-- Premium Certificate Canvas Mockup -->
+                <div class="w-full md:w-1/2 p-8 border-8 border-double border-slate-200 rounded-lg shadow-2xl relative bg-stone-50/50 aspect-[1.414/1] flex flex-col justify-between text-center select-none font-serif">
+                    <div class="absolute inset-4 border border-slate-300/60 p-6 flex flex-col justify-between">
+                        <div class="text-xs tracking-widest text-slate-400 uppercase">Science of Spirituality</div>
+                        <div>
+                            <h4 class="text-2xl font-medium tracking-wide text-slate-800">Certificate of Completion</h4>
+                            <p class="text-[10px] font-sans italic text-slate-400 mt-1">Granted for fulfilling the requirements of</p>
+                            <div class="h-[1px] w-24 bg-slate-300 mx-auto my-3"></div>
+                            <p class="font-sans text-xs uppercase tracking-wider font-semibold text-wellness-900">The Inner Transformation Journey</p>
+                        </div>
+                        <div class="flex justify-between items-end font-sans text-[9px] text-slate-400 px-4">
+                            <div class="text-left">
+                                <div class="w-16 h-[1px] bg-slate-300 mb-1"></div>
+                                <span>Global Coordinator</span>
+                            </div>
+                            <div class="text-center flex flex-col items-center">
+                                <i class="fas fa-certificate text-wellness-700/40 text-xl mb-1"></i>
+                                <span>Verified Badge</span>
+                            </div>
+                            <div class="text-right">
+                                <div class="w-16 h-[1px] bg-slate-300 mb-1"></div>
+                                <span>Authorized Signature</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Registration Section -->
+    <section id="register" class="py-24 md:py-32 dark-gradient-bg text-white relative overflow-hidden">
+        <!-- Floating Ambient Background Blobs -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-wellness-700/10 blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-cyan-500/10 blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-xl mx-auto px-6 text-center relative z-10">
+            <h2 class="font-serif text-3xl md:text-5xl font-semibold mb-4 tracking-tight">Claim Your Quiet Sanctuary</h2>
+            <p class="text-slate-300 text-sm md:text-base font-light mb-10">Spaces are carefully limited to maintain interactive session dynamics. Complete your complimentary verification below.</p>
+            
+            <form class="text-left space-y-5 bg-white/5 p-8 rounded-3xl border border-white/10 backdrop-blur-xl shadow-2xl">
+                <div>
+                    <label class="block text-xs font-medium uppercase tracking-wider text-slate-300 mb-2">Full Name</label>
+                    <input type="text" placeholder="e.g., Shivani Sharma" class="w-full px-5 py-3.5 bg-slate-900/60 border border-white/10 rounded-xl focus:outline-none focus:border-wellness-600 text-sm text-white placeholder-slate-500 transition-all" required>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium uppercase tracking-wider text-slate-300 mb-2">Email Destination</label>
+                    <input type="email" placeholder="you@luxury-wellness.com" class="w-full px-5 py-3.5 bg-slate-900/60 border border-white/10 rounded-xl focus:outline-none focus:border-wellness-600 text-sm text-white placeholder-slate-500 transition-all" required>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium uppercase tracking-wider text-slate-300 mb-2">Your Demographic Group</label>
+                    <select class="w-full px-5 py-3.5 bg-slate-900/60 border border-white/10 rounded-xl focus:outline-none focus:border-wellness-600 text-sm text-white transition-all appearance-none cursor-pointer">
+                        <option class="text-slate-900">Professional</option>
+                        <option class="text-slate-900">Student</option>
+                        <option class="text-slate-900">Homemaker</option>
+                        <option class="text-slate-900">Senior Citizen</option>
+                    </select>
+                </div>
+                <div class="pt-2">
+                    <button type="submit" class="w-full py-4 bg-white text-slate-950 font-medium rounded-xl hover:bg-wellness-50 transition-all font-semibold shadow-lg shadow-white/5 text-center text-sm tracking-wide">Secure Invitation</button>
+                </div>
+                <p class="text-[11px] text-center text-slate-400 font-light mt-4">100% complimentary entry. Curated with respect by Science of Spirituality.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- 8. FAQ Section -->
+    <section id="faq" class="py-24 md:py-32 bg-white reveal">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl font-semibold text-slate-900 mb-4">Frequently Explored Questions</h2>
+                <p class="text-slate-600 font-light">Details regarding format, requirements, and technique authenticity.</p>
+            </div>
+            <div class="space-y-4">
+                <!-- Question 1 -->
+                <div class="border-b border-slate-200 pb-4">
+                    <button class="faq-btn w-full flex justify-between items-center text-left py-3 font-medium text-slate-900 hover:text-wellness-600 transition-colors">
+                        <span>Is prior experience in meditative meditation mandatory?</span>
+                        <i class="fas fa-chevron-down text-xs transform transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden pt-2 pb-4 text-sm text-slate-500 font-light leading-relaxed">
+                        No. The progressive sequence is engineered explicitly to take an absolute beginner with a busy mind up to advanced intuitive deep resting states naturally.
+                    </div>
+                </div>
+                <!-- Question 2 -->
+                <div class="border-b border-slate-200 pb-4">
+                    <button class="faq-btn w-full flex justify-between items-center text-left py-3 font-medium text-slate-900 hover:text-wellness-600 transition-colors">
+                        <span>What specific tools are used in the live masterclass sessions?</span>
+                        <i class="fas fa-chevron-down text-xs transform transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden pt-2 pb-4 text-sm text-slate-500 font-light leading-relaxed">
+                        We deploy straightforward presentation workflows, custom visualization layouts, and clear experiential silent meditation sessions that are non-dogmatic and universally applicable.
+                    </div>
+                </div>
+                <!-- Question 3 -->
+                <div class="border-b border-slate-200 pb-4">
+                    <button class="faq-btn w-full flex justify-between items-center text-left py-3 font-medium text-slate-900 hover:text-wellness-600 transition-colors">
+                        <span>Are there hidden access charges or upgrades?</span>
+                        <i class="fas fa-chevron-down text-xs transform transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden pt-2 pb-4 text-sm text-slate-500 font-light leading-relaxed">
+                        The Science of Spirituality offers this program completely free as part of a global objective to make genuine internal health accessible to all humanity.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Contact / Footer Section -->
+    <footer class="bg-slate-950 text-slate-400 py-16 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+            <div>
+                <h3 class="font-serif text-white text-xl font-semibold mb-4">Science of Spirituality</h3>
+                <p class="text-xs font-light leading-relaxed text-slate-400">A global multi-generational non-profit community dedicated to offering spaces for quiet personal transformation under secular frameworks.</p>
+            </div>
+            <div>
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-white mb-4">Direct Contact</h4>
+                <p class="text-xs font-light mb-2"><i class="far fa-envelope mr-2 text-wellness-600"></i> info@sos.org</p>
+                <p class="text-xs font-light"><i class="fas fa-globe mr-2 text-wellness-600"></i> www.sos.org</p>
+            </div>
+            <div class="text-left md:text-right">
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-white mb-4">Digital Presence</h4>
+                <div class="flex md:justify-end space-x-4 text-lg">
+                    <a href="https://www.facebook.com/ScienceofSpirituality/" target="_blank" class="hover:text-white transition-colors"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/scienceofspirituality/" target="_blank" class="hover:text-white transition-colors"><i class="fab fa-instagram"></i></a>
+                    <a href="https://twitter.com/SoS_Meditation" target="_blank" class="hover:text-white transition-colors"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.youtube.com/user/ScienceofSpirituality" target="_blank" class="hover:text-white transition-colors"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-slate-900 flex flex-col sm:flex-row justify-between items-center text-[11px] font-light text-slate-500 gap-4">
+            <span>&copy; 2026 Science of Spirituality. Created with premium parameters. All rights reserved.</span>
+            <div class="space-x-4">
+                <a href="#" class="hover:text-slate-300">Privacy Protocols</a>
+                <a href="#" class="hover:text-slate-300">User Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JS Script Logic -->
+    <script>
+        // Custom Audio Controller Setup
+        const ambientPlayer = document.getElementById('ambientPlayer');
+        const audioToggleBtn = document.getElementById('audioToggleBtn');
+        const audioIcon = document.getElementById('audioIcon');
+        const audioStatusText = document.getElementById('audioStatusText');
+
+        // Set baseline soft volume parameters
+        ambientPlayer.volume = 0.15;
+
+        audioToggleBtn.addEventListener('click', () => {
+            if (ambientPlayer.paused) {
+                ambientPlayer.play()
+                    .then(() => {
+                        audioIcon.className = 'fas fa-volume-up text-wellness-600 animate-pulse';
+                        audioStatusText.innerText = 'Mute Ambient';
+                    })
+                    .catch(err => console.log("User gesture requirement triggered:", err));
+            } else {
+                ambientPlayer.pause();
+                audioIcon.className = 'fas fa-volume-mute';
+                audioStatusText.innerText = 'Play Ambient';
+            }
+        });
+
+        // FAQ Toggle Logic
+        document.querySelectorAll('.faq-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('i');
+                content.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+
+        // Reveal animations on scroll
+        const revealElements = document.querySelectorAll('.reveal');
+        const checkReveal = () => {
+            const triggerBottom = window.innerHeight * 0.85;
+            revealElements.forEach(el => {
+                const elTop = el.getBoundingClientRect().top;
+                if(elTop < triggerBottom) el.classList.add('active');
+            });
+        };
+        window.addEventListener('scroll', checkReveal);
+        window.addEventListener('load', checkReveal); // Run once immediately on asset layout finish
+    </script>
+</body>
+</html>
